@@ -28,6 +28,7 @@ three functions: `component_<name>_install`, `_update` and `_check`.
 | `github` | SSH key, uploads it with `gh`, switches this repo's remote to SSH |
 | `agents` | Pi extensions and skills (skill updates are left uncommitted for review) |
 | `nvim` | Syncs lazy.nvim plugins on update |
+| `rex` | Writes Rex app settings (`home/macos/.config/rex/macos-defaults.conf`) with `defaults write`; doctor reports drift. macOS only |
 
 A failure in `package_manager` or `links` stops the run; the rest warn and continue.
 

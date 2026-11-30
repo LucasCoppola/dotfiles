@@ -3,13 +3,13 @@
 -- Built-in, no prefix: ctrl+tab / ctrl+shift+tab cycle tabs.
 
 -- Theme: Rex keeps themes in app settings, so import the tracked file from the palette.
--- From github.com/dmmulroy/.dotfiles (home/.config/rex/dmmulroy/import_theme.lua).
+-- Material Ocean with Ghostty's #f5f5f5 foreground: the look Herdr had inside Ghostty.
 rex.action({
-  name = "import_catppuccin_macchiato",
-  title = "Import Catppuccin Macchiato Theme",
+  name = "import_material_ocean",
+  title = "Import Material Ocean Theme",
   run = function()
     rex.client.queue("client.theme.import", {
-      path = os.getenv("HOME") .. "/.config/rex/themes/catppuccin-macchiato",
+      path = os.getenv("HOME") .. "/.config/rex/themes/material-ocean",
     })
   end,
 })

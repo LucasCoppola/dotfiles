@@ -7,9 +7,16 @@ export EDITOR=nvim
 ZSH_THEME='robbyrussell'
 DISABLE_MAGIC_FUNCTIONS="true"
 HIST_STAMPS="mm/dd/yyyy"
+# Tab titles: omz would set "user@host: ~/full/path" and the full command line; we
+# set just the current folder name below instead.
+DISABLE_AUTO_TITLE="true"
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 zstyle ':omz:update' mode auto
 source $ZSH/oh-my-zsh.sh
+
+autoload -Uz add-zsh-hook
+_title_folder() { print -Pn '\e]0;%1~\a' }
+add-zsh-hook precmd _title_folder
 
 # === Vim Mode ===
 bindkey -v
