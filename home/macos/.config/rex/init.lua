@@ -2,6 +2,18 @@
 -- Daily keys live on the prefix; everything else is in the command palette (prefix p).
 -- Built-in, no prefix: ctrl+tab / ctrl+shift+tab cycle tabs.
 
+-- Theme: Rex keeps themes in app settings, so import the tracked file from the palette.
+-- From github.com/dmmulroy/.dotfiles (home/.config/rex/dmmulroy/import_theme.lua).
+rex.action({
+  name = "import_catppuccin_macchiato",
+  title = "Import Catppuccin Macchiato Theme",
+  run = function()
+    rex.client.queue("client.theme.import", {
+      path = os.getenv("HOME") .. "/.config/rex/themes/catppuccin-macchiato",
+    })
+  end,
+})
+
 -- Close pane: pane.close leaves an empty tab behind its last pane, so close the tab then.
 -- From github.com/dmmulroy/.dotfiles (home/.config/rex/dmmulroy/close_pane_or_tab.lua).
 rex.action({
