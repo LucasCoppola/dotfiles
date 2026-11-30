@@ -14,6 +14,8 @@ local function navigate_window(direction, herdr_direction, tmux_command)
 	if vim.env.HERDR_PANE_ID and vim.env.HERDR_PANE_ID ~= "" then
 		local herdr = vim.env.HERDR_BIN_PATH or "herdr"
 		vim.fn.system({ herdr, "pane", "focus", "--direction", herdr_direction, "--current" })
+	elseif vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
+		vim.fn.system({ "rex", "focus", herdr_direction })
 	elseif vim.fn.exists(":" .. tmux_command) ~= 0 then
 		vim.cmd[tmux_command]()
 	end
