@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# coffee-toggle - Active -> stop. Idle -> keep awake until next boundary (14:00 / 18:00).
+# Bound to a Tinycast custom command.
+
+COFFE="$HOME/.local/bin/coffe"
+
+if "$COFFE" status >/dev/null 2>&1; then
+    exec "$COFFE" stop
+fi
+
+now=$((10#$(date +%H%M)))
+
+if   ((now < 1400)); then target=14:00
+elif ((now < 1800)); then target=18:00
+else target=""  # after hours: no boundary left today
+fi
+
+if [[ -z "$target" ]]; then
+    exec "$COFFE" start 2h  # ponytail: arbitrary evening fallback, change if you keep a later boundary
+fi
+
+exec "$COFFE" until "$target"
