@@ -1,7 +1,7 @@
 # Shared workspaces across docking
 
 This machine uses external-only displays when docked and the laptop panel when
-undocked (`~/.local/bin/omarchy-auto-dock-monitor`). It should have one shared
+undocked (`dock-displays.lua`, see `dock-displays.md`). It should have one shared
 desktop: terminal on workspace 1, browser on 2, Spotify on 3, with Alt+Q/W/E/R/T
 and the existing dot widget pointing at those same workspaces on either display.
 
