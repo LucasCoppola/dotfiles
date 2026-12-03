@@ -7,7 +7,7 @@
 # A missing function means the component has nothing to do in that phase.
 # shellcheck shell=bash
 
-DOT_COMPONENTS="package_manager repo links packages mise zsh github agents nvim rex"
+DOT_COMPONENTS="package_manager repo links packages mise zsh github agents nvim macos_defaults"
 # A failure here stops init and update: later components depend on it.
 DOT_REQUIRED_COMPONENTS="package_manager links"
 DOT_ONLY=""

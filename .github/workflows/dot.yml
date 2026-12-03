@@ -11,6 +11,7 @@ on:
     paths:
       - "dot/**"
       - "packages/**"
+      - "home/macos/.config/macos-defaults/**"
       - "home/.config/mise/**"
       - ".github/workflows/dot.yml"
 

@@ -28,7 +28,7 @@ three functions: `component_<name>_install`, `_update` and `_check`.
 | `github` | SSH key, uploads it with `gh`, switches this repo's remote to SSH |
 | `agents` | Pi extensions and skills (skill updates are left uncommitted for review) |
 | `nvim` | Syncs lazy.nvim plugins on update |
-| `rex` | Writes Rex app settings (`home/macos/.config/rex/macos-defaults.conf`) with `defaults write`; doctor reports drift. macOS only |
+| `macos_defaults` | Writes `home/macos/.config/macos-defaults/<domain>.conf` with `defaults write`, only what differs; doctor reports drift. macOS only |
 
 A failure in `package_manager` or `links` stops the run; the rest warn and continue.
 
@@ -54,6 +54,25 @@ shim ahead of another provider separately. It does not run the commands it check
 - **Pulling** keeps your uncommitted changes (`git pull --rebase --autostash`),
   unless the incoming commits touch a file you changed. Then it doesn't pull,
   and names the files, so git never writes conflict markers into a live config.
+
+## macOS settings
+
+One file per defaults domain in `home/macos/.config/macos-defaults/`, named after it
+(`com.apple.dock.conf`, `NSGlobalDomain.conf` for system-wide ones). Each line is
+`KEY TYPE VALUE`; TYPE is `string`, `int`, `float`, `bool`, or `plist` for a raw
+fragment (`<data>…</data>`, `<array>…</array>`). Find a key by diffing
+`defaults read <domain>` before and after changing it in the app.
+
+Prefer an app's own config file (linked from `home/`) when it has one; use defaults
+only when it doesn't.
+
+## After `dot init` on a new Mac
+
+Not scriptable (macOS permissions) or needs you:
+
+1. Grant Accessibility to AeroSpace (it asks on first launch).
+2. Log out and back in, for key repeat, trackpad and Spaces.
+3. Open Tinycast once and grant what it asks for.
 
 ## Linking
 
