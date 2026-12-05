@@ -53,6 +53,33 @@ function M.move_window_to_monitor(direction)
   end, "o.workspaces.move_window_to_monitor(" .. string.format("%q", direction) .. ")")
 end
 
+-- Omarchy API (4.6+, used by default.hypr.monitor-settings): connector -> the
+-- physical monitor's identity. Resolved like omarchy-hyprland-monitor-identity,
+-- which keys the saved panel settings: a connector named in the (now static)
+-- per-monitor state file, else the description, else the connector.
+function M.identities()
+  local recorded = {}
+  local paths = require("default.hypr.paths")
+  local file = io.open(paths.state_home .. "/omarchy/monitors/workspaces", "r")
+  if file then
+    for line in file:lines() do
+      local connector, identity = line:match("^%d+\t([^\t]*)\t(.+)$")
+      if connector and connector ~= "" and not recorded[connector] then
+        recorded[connector] = identity
+      end
+    end
+    file:close()
+  end
+
+  local identities = {}
+  for _, monitor in ipairs(hl.get_monitors()) do
+    local description = monitor.description ~= "" and monitor.description or nil
+    local identity = recorded[monitor.name] or description or monitor.name
+    identities[monitor.name] = (identity:gsub("[\t\n]", " "))
+  end
+  return identities
+end
+
 -- Compatibility entry point: Hyprland moves unplugged workspaces itself.
 -- Deliberately do not adopt, renumber, or restore monitor-specific blocks.
 function M.reconcile() end

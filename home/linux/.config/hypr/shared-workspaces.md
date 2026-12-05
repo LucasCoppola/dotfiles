@@ -15,6 +15,10 @@ IDs 1–5, hiding the originals and making newly opened apps look like replaceme
 workspace helper API used by default bindings, but does not register renumbering
 hooks. Hyprland still transfers workspaces off a disconnected/disabled monitor.
 
+Omarchy 4.6's `monitor-settings.lua` (display-panel settings per physical
+monitor) calls `o.workspaces.identities()`, so the adapter also provides it,
+resolving identities the same way as `omarchy-hyprland-monitor-identity`.
+
 No packaged files are edited. The old monitor-workspace state files are unused
 in shared mode. The global-ID dot widget and fixed app-placement rules are
 intentional; don't replace the dots with the stock per-monitor widget without

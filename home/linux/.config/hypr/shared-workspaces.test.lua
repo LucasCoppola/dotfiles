@@ -87,12 +87,18 @@ local function run()
     "explicit window-to-monitor shortcut remains available")
   check(o.workspaces == shared and shared.shared == true, "Omarchy bindings use the shared-workspace adapter")
 
+  local ids = shared.identities()
+  check(ids["eDP-1"] == "Laptop panel" and ids["DP-1"] == "External monitor",
+    "identities key saved monitor settings by physical monitor")
+
   local omarchy_path = os.getenv("OMARCHY_PATH") or "/usr/share/omarchy"
-  local defaults_file = assert(io.open(omarchy_path .. "/default/hypr/bindings/tiling.lua", "r"))
-  local defaults = defaults_file:read("*a")
-  defaults_file:close()
-  for method in defaults:gmatch("o%.workspaces%.([%w_]+)%(") do
-    check(type(shared[method]) == "function", "installed default binding API remains available: " .. method)
+  for _, relative in ipairs({ "bindings/tiling.lua", "monitor-settings.lua" }) do
+    local defaults_file = assert(io.open(omarchy_path .. "/default/hypr/" .. relative, "r"))
+    local defaults = defaults_file:read("*a")
+    defaults_file:close()
+    for method in defaults:gmatch("o%.workspaces%.([%w_]+)%(") do
+      check(type(shared[method]) == "function", "installed default API remains available: " .. method)
+    end
   end
 end
 local ok, err = xpcall(run, debug.traceback)
