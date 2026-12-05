@@ -31,7 +31,7 @@ An empty committed diff is not an empty WIP review. Missing issue-tracker setup 
 
 ## Design and feedback
 
-Use Impeccable for page composition, hierarchy, flows and general UI/UX critique. Use emil-design-eng for focused motion/component interaction refinement, and break-ui for explicit data stress tests. When another skill points to an absent prototype or review-animations skill, select the relevant installed design skill instead of inventing an invocation. Project design docs and the user's brief take precedence over generic aesthetic prescriptions.
+For any frontend UI work, load `ui-workflow` first. It is the only entry point to the design skills (Impeccable and Emil Kowalski's), which are hidden from the skill list in pi settings, and it runs them as one pipeline ending in a learn-taste closeout. Project design docs and the user's brief take precedence over generic aesthetic prescriptions. In a project with a DESIGN.md that its AGENTS.md doesn't mention, propose adding: `Before building or changing UI, read DESIGN.md.`
 
 When invoking Impeccable, set `IMPECCABLE_LIVE_COPY_AGENT=chat DO_NOT_TRACK=1` for the command so its safety/telemetry defaults also apply before a new terminal inherits the shell configuration. Start live mode or hooks only when explicitly requested.
 

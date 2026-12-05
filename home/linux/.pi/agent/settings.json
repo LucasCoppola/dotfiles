@@ -1,6 +1,8 @@
 {
+  "collapseChangelog": true,
+  "quietStartup": true,
   "defaultProvider": "pi-claude-cli",
-  "defaultModel": "claude-sonnet-5-5",
+  "defaultModel": "claude-opus-5-5",
   "defaultThinkingLevel": "medium",
   "cacheWarming": "streaming",
   "compaction": {
@@ -19,8 +21,26 @@
     "git:github.com/dmmulroy/pi-web-tools",
     "git:github.com/dmmulroy/pi-claude-cli"
   ],
+  "skills": [
+    "-~/.agents/skills/impeccable",
+    "-~/.agents/skills/prototype",
+    "-~/.agents/skills/pick-ui-library",
+    "-~/.agents/skills/animate",
+    "-~/.agents/skills/choreograph",
+    "-~/.agents/skills/gestures",
+    "-~/.agents/skills/emil-design-eng",
+    "-~/.agents/skills/apple-design",
+    "-~/.agents/skills/animation-vocabulary",
+    "-~/.agents/skills/break-ui",
+    "-~/.agents/skills/animation-performance",
+    "-~/.agents/skills/review-animations",
+    "-~/.agents/skills/improve-animations",
+    "-~/.agents/skills/find-animation-opportunities",
+    "-~/.agents/skills/ask-sonner",
+    "-~/.agents/skills/learn-taste"
+  ],
   "theme": "omarchy-system",
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.8.0",
   "defaultProjectTrust": "always",
   "tuiMode": "fullscreen",
   "doubleEscapeAction": "tree",
