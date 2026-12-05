@@ -1,5 +1,5 @@
-# Owns languages and agent CLIs on every machine (Omarchy's /etc/mise list
-# only exists on Linux). Brew/yay own everything else; see packages/.
+# Owns development runtimes and selected CLIs. Keep tools shipped by Omarchy
+# (such as Pi) with the system package manager; see packages/.
 #
 # lazy = true: listed everywhere, downloaded the first time the command runs.
 
@@ -19,7 +19,6 @@ go = "1"
 rust = { version = "stable", lazy = true }
 
 # Agent CLIs
-pi = { version = "latest", os = ["linux"] }  # used at home only
 claude = "latest"
 gh = "latest"
 codex = { version = "latest", lazy = true }

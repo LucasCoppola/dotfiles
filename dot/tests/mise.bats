@@ -17,8 +17,9 @@ setup() {
     # mise: doctor passes; `which` answers from $TEST_ROOT/mise-which ("cmd path" lines).
     cat >"$STUBS/mise" <<'STUB'
 #!/bin/sh
+printf '%s: %s\n' "$1" "$PWD" >>"$TEST_ROOT/mise-calls"
 case "$1" in
-    doctor) exit 0 ;;
+    doctor | install) exit 0 ;;
     which) [ "$MISE_AUTO_INSTALL" = 0 ] || { echo "auto install not disabled" >&2; exit 3; }
            while read -r c p; do [ "$c" = "$2" ] && { echo "$p"; exit 0; }; done <"$TEST_ROOT/mise-which"
            exit 1 ;;
@@ -46,9 +47,11 @@ STUB
 
 # Run the check with only the fixture dirs on PATH, so the machine's own
 # installs don't leak in.
-mise_doctor() {
-    PATH="$FIXTURE_PATH" "$DOT_REPO/dot/bin/dot" doctor --only mise </dev/null
+dot_mise() {
+    PATH="$FIXTURE_PATH" "$DOT_REPO/dot/bin/dot" "$1" --only mise </dev/null
 }
+
+mise_doctor() { dot_mise doctor; }
 
 teardown() { dot_test_teardown; }
 
@@ -96,7 +99,7 @@ rustup_proxies() {
     executable "$SYS/cargo"
     run mise_doctor
     [ "$status" -eq 1 ]
-    [[ "$output" == *"cargo is installed 2 times: $CARGO/rustup $SYS/cargo"* ]]
+    [[ "$output" == *"cargo: 2 competing providers: $CARGO/rustup $SYS/cargo (first on PATH: $CARGO/cargo)"* ]]
 }
 
 @test "an Omarchy account dispatcher in front of one CLI counts once" {
@@ -116,7 +119,7 @@ rustup_proxies() {
     executable "$SYS/codex"
     run mise_doctor
     [ "$status" -eq 1 ]
-    [[ "$output" == *"codex is installed 2 times: mise $SYS/codex"* ]]
+    [[ "$output" == *"codex: 2 competing providers: mise $SYS/codex (first on PATH: $SHIMS/codex)"* ]]
 }
 
 @test "any other wrapper in the dispatcher directory counts as an install" {
@@ -127,7 +130,7 @@ rustup_proxies() {
     chmod +x "$DISPATCHERS/claude"
     run mise_doctor
     [ "$status" -eq 1 ]
-    [[ "$output" == *"claude is installed 2 times"* ]]
+    [[ "$output" == *"claude: 2 competing providers"* ]]
 }
 
 @test "a system copy other packages require is reported, not counted" {
@@ -140,7 +143,7 @@ rustup_proxies() {
     run mise_doctor
     [ "$status" -eq 0 ]
     [[ "$output" == *"node: $SYS/node stays, nodejs is required by playwright-cli yt-dlp"* ]]
-    [[ "$output" != *"node is installed"* ]]
+    [[ "$output" != *"node: 2 competing providers"* ]]
 }
 
 @test "a system copy nothing requires is a duplicate" {
@@ -151,7 +154,7 @@ rustup_proxies() {
     printf '%s pi-coding-agent\n' "$SYS/pi" >>"$TEST_ROOT/pacman-owners"
     run mise_doctor
     [ "$status" -eq 1 ]
-    [[ "$output" == *"pi is installed 2 times: mise $SYS/pi"* ]]
+    [[ "$output" == *"pi: 2 competing providers: mise $SYS/pi (first on PATH: $SHIMS/pi)"* ]]
 }
 
 @test "on macOS every system copy counts" {
@@ -166,10 +169,56 @@ rustup_proxies() {
     [[ "$output" == *"node is installed 2 times: mise $SYS/node"* ]]
 }
 
-@test "a shim mise can't resolve still counts as mise" {
+@test "an unresolved Pi shim ahead of system Pi is reported as shadowing, not a duplicate" {
+    shim pi
+    executable "$SYS/pi"
+    run mise_doctor
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"pi: unresolved mise shim $SHIMS/pi shadows $SYS/pi on PATH"* ]]
+    [[ "$output" != *"competing providers"* ]]
+}
+
+@test "an unresolved shim after the system command doesn't shadow it" {
+    shim pi
+    executable "$SYS/pi"
+    FIXTURE_PATH="$SYS:$FIXTURE_PATH"
+    run mise_doctor
+    [ "$status" -eq 0 ]
+    [[ "$output" != *"unresolved mise shim"* ]]
+}
+
+@test "a local playwright-cli wrapper competing with the system launcher is not executed" {
+    printf '#!/bin/sh\n: >"$TEST_ROOT/wrapper-ran"\n' >"$STUBS/playwright-cli"
+    chmod +x "$STUBS/playwright-cli"
+    executable "$SYS/playwright-cli"
+    run mise_doctor
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"playwright-cli: 2 competing providers: $STUBS/playwright-cli $SYS/playwright-cli (first on PATH: $STUBS/playwright-cli)"* ]]
+    [ ! -e "$TEST_ROOT/wrapper-ran" ]
+}
+
+@test "Omarchy host mise calls run from home even when dot runs from a project" {
+    local project="$TEST_ROOT/project"
+    mkdir -p "$project"
+    printf '[tools]\nnode = "24"\n' >"$project/mise.toml"
+    shim node
+    cd "$project"
+    run dot_mise init
+    [ "$status" -eq 0 ]
+    run dot_mise update
+    [ "$status" -eq 0 ]
+    run mise_doctor
+    [ "$status" -eq 0 ]
+    [ "$(cat "$TEST_ROOT/mise-calls")" = "$(printf '%s\n' "install: $HOME" "install: $HOME" "doctor: $HOME" "which: $HOME")" ]
+}
+
+@test "on macOS an unresolved shim still counts as mise in the caller's directory" {
+    export DOT_OS=macos
+    cd "$TEST_ROOT"
     shim gh
     executable "$SYS/gh"
     run mise_doctor
     [ "$status" -eq 1 ]
     [[ "$output" == *"gh is installed 2 times: mise $SYS/gh"* ]]
+    grep -Fx "which: $TEST_ROOT" "$TEST_ROOT/mise-calls"
 }

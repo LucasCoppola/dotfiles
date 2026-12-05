@@ -23,7 +23,7 @@ three functions: `component_<name>_install`, `_update` and `_check`.
 | `repo` | Pulls on update, keeping uncommitted changes; skips when they overlap with incoming ones |
 | `links` | Links `home/` into `~`, and `home/linux/` or `home/macos/` on that OS |
 | `packages` | Installs what is missing from `packages/`; reports what is untracked. Never uninstalls |
-| `mise` | `mise install`; doctor runs `mise doctor` and finds commands installed twice |
+| `mise` | Installs missing mise tools; doctor checks mise health and finds competing commands on PATH |
 | `zsh` | oh-my-zsh, its two extra plugins, zsh as login shell |
 | `github` | SSH key, uploads it with `gh`, switches this repo's remote to SSH |
 | `agents` | Pi extensions and skills (skill updates are left uncommitted for review) |
@@ -32,12 +32,20 @@ three functions: `component_<name>_install`, `_update` and `_check`.
 
 A failure in `package_manager` or `links` stops the run; the rest warn and continue.
 
+On Omarchy, the mise component runs from `$HOME` so host setup doesn't pick up
+an unrelated project's tool requests. Doctor still inspects the caller's PATH:
+it shows the first entry for competing providers and reports an unresolved mise
+shim ahead of another provider separately. It does not run the commands it checks.
+
 ## Rules
 
-- **One owner per tool.** mise owns languages and agent CLIs
-  (`home/.config/mise/config.toml`); brew/yay own everything else. Try
-  `mise use -g <tool>`, then `mise use -g github:owner/repo`; curl installers are
-  a last resort and become a component.
+- **One owner per tool, per OS.** Use mise for development runtimes and selected
+  CLIs (`home/.config/mise/config.toml`), and brew/yay for system packages. On
+  Omarchy, keep tools it ships by default (such as Pi) with the system package
+  manager; don't add a mise copy. A system runtime required by other packages
+  can coexist with a mise development runtime, as with Node. For an extra mise
+  tool, try `mise use -g <tool>` or `mise use -g github:owner/repo`; curl installers
+  are a last resort and become a component.
 - **Updates:** run `dot update` yourself, on both OSes. It never runs on its own,
   and `omarchy update` doesn't call it. On Linux, system package upgrades stay
   with `omarchy update` (Omarchy blocks partial upgrades); on macOS, `dot update`

@@ -1,10 +1,8 @@
-# mise: languages and agent CLIs from home/.config/mise/config.toml.
-# Tools update themselves daily (tool_update.global_auto), so update only
-# installs what was added to the config.
+# mise: development runtimes and selected CLIs from home/.config/mise/config.toml.
+# dot update installs missing requests; it doesn't run mise upgrade.
 # shellcheck shell=bash
 
-# Commands that should have exactly one install. More than one on PATH means
-# two owners, and which one runs depends on PATH order.
+# Commands to check for competing providers on PATH.
 DOT_SINGLE_OWNER_COMMANDS="node npm pnpm bun go cargo rustc gh pi claude codex plannotator kiro-cli nvim"
 
 component_mise_install() {
@@ -15,24 +13,32 @@ component_mise_install() {
         fi
         run_or_print brew install mise || return 1
     fi
-    run_or_print mise install --yes
+    mise_in_host_context run_or_print mise install --yes
 }
 
 component_mise_update() { component_mise_install; }
 
+# On Omarchy, do not load the caller's project config for host setup or
+# diagnostics. Inherit PATH so doctor still sees what the caller would find.
+mise_in_host_context() (
+    if on_os linux; then cd -P -- "$HOME" || return 1; fi
+    "$@"
+)
+
 component_mise_check() {
-    local problems=0 cmd
+    local problems=0 cmd commands="$DOT_SINGLE_OWNER_COMMANDS"
+    if on_os linux; then commands="$commands playwright-cli"; fi
     if ! command_exists mise; then
         print_fail "mise is not installed"
         return 1
     fi
-    if mise doctor >/dev/null 2>&1; then
+    if mise_in_host_context mise doctor >/dev/null 2>&1; then
         print_ok "mise doctor reports no problems"
     else
         print_fail "mise doctor found problems; run \`mise doctor\`"
         problems=1
     fi
-    for cmd in $DOT_SINGLE_OWNER_COMMANDS; do
+    for cmd in $commands; do
         mise_check_single_owner "$cmd" || problems=1
     done
     [ "$problems" = 0 ] && print_ok "no conflicting command installs"
@@ -43,12 +49,22 @@ component_mise_check() {
 # by other packages can coexist with mise Node; report it without failing.
 mise_check_single_owner() {
     local cmd="$1" path owner count=0 counted="" dependents check_node_dependencies=0
+    local first_on_path="" first_provider="" shadowing_shim="" problems=0
     set -- # Keep each owner as one argument, even if its path contains spaces.
     while IFS= read -r path; do
-        owner="$(mise_command_owner "$cmd" "$path")" || continue
-        mise_owner_listed "$owner" "$@" || set -- "$@" "$owner"
+        [ -n "$first_on_path" ] || first_on_path="$path"
+        if owner="$(mise_command_owner "$cmd" "$path")"; then
+            [ -n "$first_provider" ] || first_provider="$path"
+            mise_owner_listed "$owner" "$@" || set -- "$@" "$owner"
+        elif [ "$?" = 2 ] && [ -z "$first_provider" ] && [ -z "$shadowing_shim" ]; then
+            shadowing_shim="$path"
+        fi
     done < <(type -aP "$cmd" 2>/dev/null)
-    [ $# -le 1 ] && return 0
+    if [ -n "$shadowing_shim" ] && [ -n "$first_provider" ]; then
+        print_fail "$cmd: unresolved mise shim $shadowing_shim shadows $first_provider on PATH; mise found no executable from $HOME"
+        problems=1
+    fi
+    [ $# -le 1 ] && return "$problems"
     if [ "$cmd" = node ] && on_os linux && mise_owner_listed mise "$@"; then
         check_node_dependencies=1
     fi
@@ -61,13 +77,18 @@ mise_check_single_owner() {
             counted="$counted $owner"
         fi
     done
-    [ "$count" -le 1 ] && return 0
-    print_fail "$cmd is installed $count times:$counted"
+    [ "$count" -le 1 ] && return "$problems"
+    if on_os linux; then
+        print_fail "$cmd: $count competing providers:$counted (first on PATH: $first_on_path)"
+    else
+        print_fail "$cmd is installed $count times:$counted"
+    fi
     return 1
 }
 
 # Print the owner of one PATH entry for a command: "mise" or the real file.
-# Returns 1 for an entry that is not an install of its own.
+# Return 1 for a transparent dispatcher or unreadable path, 2 for an
+# unresolved Omarchy mise shim (not proof of a separate install).
 mise_command_owner() {
     local cmd="$1" path="$2" real selected
     mise_is_agent_dispatcher "$cmd" "$path" && return 1
@@ -78,9 +99,12 @@ mise_command_owner() {
             # A shim runs what mise selects, which may live outside mise.
             # MISE_AUTO_INSTALL=0: a check never installs anything.
             real=mise
-            if selected="$(MISE_AUTO_INSTALL=0 mise which "$cmd" 2>/dev/null)" && [ -x "$selected" ]; then
+            if selected="$(MISE_AUTO_INSTALL=0 mise_in_host_context mise which "$cmd" 2>/dev/null)" &&
+                [ -f "$selected" ] && [ -x "$selected" ]; then
                 real="$(mise_real_path "$selected")" || real=mise
                 mise_is_agent_dispatcher "$cmd" "$real" && return 1
+            elif on_os linux; then
+                return 2
             fi
             ;;
     esac
