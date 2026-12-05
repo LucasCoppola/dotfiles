@@ -23,13 +23,13 @@
       ],
       "centerEnd": [
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Buenos Aires",
               "zone": "America/Argentina/Buenos_Aires"
             }
-          ]
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.system-update"
@@ -50,73 +50,73 @@
         {
           "id": "lucas.agents",
           "providers": {
+            "agy": {
+              "enabled": false
+            },
             "claude": {
               "enabled": true
             },
             "codex": {
               "enabled": true
             },
-            "grok": {
-              "enabled": false
-            },
-            "kimi": {
+            "copilot": {
               "enabled": false
             },
             "cursor": {
               "enabled": false
             },
-            "grokbot": {
-              "enabled": false
-            },
-            "copilot": {
-              "enabled": false
-            },
-            "muse": {
-              "enabled": false
-            },
-            "agy": {
-              "enabled": false
-            },
-            "kimchi": {
-              "enabled": false
-            },
-            "hermes": {
+            "deepseek": {
               "enabled": false
             },
             "devin": {
               "enabled": false
             },
-            "vibe": {
+            "fireworks": {
               "enabled": false
             },
-            "qwen": {
+            "grok": {
               "enabled": false
             },
-            "opencode": {
+            "grokbot": {
               "enabled": false
             },
-            "zai": {
+            "hermes": {
               "enabled": false
             },
-            "ollama": {
+            "kimchi": {
+              "enabled": false
+            },
+            "kimi": {
+              "enabled": false
+            },
+            "local": {
               "enabled": false
             },
             "minimax": {
               "enabled": false
             },
+            "muse": {
+              "enabled": false
+            },
+            "ollama": {
+              "enabled": false
+            },
+            "opencode": {
+              "enabled": false
+            },
             "openrouter": {
               "enabled": false
             },
-            "deepseek": {
-              "enabled": false
-            },
-            "fireworks": {
+            "qwen": {
               "enabled": false
             },
             "synthetic": {
               "enabled": false
             },
-            "local": {
+            "vibe": {
+              "enabled": false
+            },
+            "zai": {
               "enabled": false
             }
           }
@@ -124,6 +124,7 @@
         {
           "backendPath": "/home/lucas/code/portwatch/backend/target/release/portwatch",
           "id": "portwatch.panel",
+          "memoryAlertLimit": null,
           "serverMonitoring": "On"
         },
         {
@@ -134,6 +135,9 @@
         },
         {
           "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
@@ -154,6 +158,17 @@
     "omarchy.idle",
     "omarchy.lock"
   ],
+  "dock": {
+    "background": "none",
+    "pinned": [
+      "folio",
+      "omarchy-agent",
+      "omacalc",
+      "cliamp"
+    ],
+    "position": "bottom",
+    "visibility": "off"
+  },
   "idle": {
     "lock": 300,
     "screensaver": 150

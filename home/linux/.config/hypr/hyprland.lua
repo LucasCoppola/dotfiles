@@ -36,7 +36,6 @@ require("default.hypr.toggles")
 -- current window-rule helper and load after the packaged defaults.
 o.window("^com[.]mitchellh[.]ghostty$", { workspace = "1" })
 o.window("^zen$", { workspace = "2" })
-o.window("^Spotify$", { workspace = "3" })
 
 -- Keep personal windows fully opaque rather than the subtle Quattro default.
 o.window({ tag = "default-opacity" }, { opacity = "1 1" })

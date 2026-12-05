@@ -2,7 +2,6 @@
 -- Omarchy's defaults remain available unless one of these bindings overrides it.
 
 -- Prefer personal SUPER bindings over conflicting Omarchy defaults.
-hl.unbind("SUPER + F") -- was: Full screen
 hl.unbind("SUPER + S") -- was: Toggle scratchpad
 hl.unbind("SUPER + W") -- was: Close window
 hl.unbind("SUPER + L") -- was: Toggle workspace layout
@@ -12,6 +11,7 @@ hl.unbind("SUPER + ALT + SPACE") -- was: Apps menu
 hl.unbind("SUPER + SHIFT + B") -- was: Browser
 hl.unbind("SUPER + SHIFT + C") -- was: Calendar
 hl.unbind("SUPER + SHIFT + E") -- was: Email
+hl.unbind("SUPER + SHIFT + M") -- was: Spotify (desktop or web)
 hl.unbind("SUPER + CTRL + L") -- was: Password-protected lock
 hl.unbind("switch:on:Lid Switch") -- was: Lock on lid close
 
@@ -24,10 +24,9 @@ end
 
 -- Applications.
 o.bind("ALT + RETURN", "Ghostty", 'uwsm-app -- ghostty --working-directory="$(omarchy-cmd-terminal-cwd)" -e herdr')
-o.bind("SUPER + F", "File manager", { launch = "nautilus --new-window" })
+o.rebind("SUPER + F", "File manager", { omarchy = "files" })
 o.bind("SUPER + B", "Browser", { omarchy = "browser" })
 o.bind("SUPER + SHIFT + B", "Browser (private)", { omarchy = "browser --private" })
-o.bind("SUPER + M", "Music", "omarchy-launch-or-focus spotify")
 o.bind("SUPER + ALT + P", "Toggle Portwatch", "omarchy-shell portwatch.panel toggle")
 o.bind(
 	"SUPER + SHIFT + E",
