@@ -21,15 +21,26 @@ package_omarchy_names() {
 
 # Listed in arch.txt but not installed.
 package_arch_missing() {
+    local installed
+    if ! installed="$(pacman -Qq)"; then
+        print_fail "could not list installed packages; check \`pacman -Qq\` and retry"
+        return 1
+    fi
     LC_ALL=C comm -23 \
         <(package_list_read "$DOT_REPO/packages/arch.txt" | LC_ALL=C sort -u) \
-        <(pacman -Qq | LC_ALL=C sort -u)
+        <(printf '%s\n' "$installed" | LC_ALL=C sort -u)
 }
 
 # Explicitly installed but in no list: arch.txt, arch.ignore.txt or Omarchy's.
 package_arch_untracked() {
+    local explicit
+    if ! explicit="$(pacman -Qqe)"; then
+        print_fail "could not list explicitly installed packages; check \`pacman -Qqe\` and retry"
+        return 1
+    fi
+    [ -n "$explicit" ] || return 0
     LC_ALL=C comm -23 \
-        <(pacman -Qqe | LC_ALL=C sort -u) \
+        <(printf '%s\n' "$explicit" | LC_ALL=C sort -u) \
         <({
             package_list_read "$DOT_REPO/packages/arch.txt"
             package_list_read "$DOT_REPO/packages/arch.ignore.txt"

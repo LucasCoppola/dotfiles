@@ -5,12 +5,13 @@
 
 component_packages_install() {
     if on_os linux; then
-        local missing=() name
-        while read -r name; do missing+=("$name"); done < <(package_arch_missing)
-        if [ "${#missing[@]}" = 0 ]; then
+        local missing=() name missing_names
+        missing_names="$(package_arch_missing)" || return 1
+        if [ -z "$missing_names" ]; then
             print_ok "every package in arch.txt is installed"
             return 0
         fi
+        while IFS= read -r name; do missing+=("$name"); done <<< "$missing_names"
         print_info "installing: ${missing[*]}"
         run_or_print yay -S --needed --noconfirm "${missing[@]}"
         return
@@ -32,11 +33,13 @@ component_packages_update() {
 }
 
 component_packages_check() {
-    local problems=0 name missing_names="" untracked=""
+    local problems=0 missing_names="" untracked=""
     if on_os linux; then
-        while read -r name; do missing_names="$missing_names $name"; done < <(package_arch_missing)
-        while read -r name; do untracked="$untracked $name"; done < <(package_arch_untracked)
-        [ -n "$untracked" ] && print_warn "installed but not in arch.txt or arch.ignore.txt:$untracked"
+        missing_names="$(package_arch_missing)" || return 1
+        untracked="$(package_arch_untracked)" || return 1
+        missing_names="${missing_names//$'\n'/ }"
+        [ -n "$missing_names" ] && missing_names=" $missing_names"
+        [ -n "$untracked" ] && print_warn "installed but not in arch.txt or arch.ignore.txt: ${untracked//$'\n'/ }"
     else
         brew bundle check --file="$DOT_REPO/packages/Brewfile" >/dev/null 2>&1 || missing_names=" (see \`brew bundle check --verbose --file=$DOT_REPO/packages/Brewfile\`)"
         untracked="$(brew_untracked | tr '\n' ' ')"
