@@ -6,6 +6,8 @@ component_agents_install() {
     if command_exists pi; then
         run_or_print pi update --extensions || print_warn "pi extensions did not install; run \`pi update --extensions\`"
     fi
+    # An auth probe can run a lazy-installed agent, even in a dry run.
+    [ "$DOT_DRY_RUN" = 1 ] && return 0
     agents_login_todos
 }
 
