@@ -30,3 +30,5 @@ age = "1"
 "npm:typescript" = "latest"  # global tsc for tsc.nvim outside projects
 "npm:@yaakapp/cli" = "latest"
 "npm:portless" = "latest"
+cloudflared = "2026.11.2"
+"http:kiro-cli" = { version = "3.8.2", platforms_linux_x64_url = "https://prod.download.cli.kiro.dev/stable/{{version}}/kirocli-x86_64-linux.tar.gz", platforms_linux_arm64_url = "https://prod.download.cli.kiro.dev/stable/{{version}}/kirocli-aarch64-linux.tar.gz", version_list_url = "https://prod.download.cli.kiro.dev/stable/latest/manifest.json", version_json_path = ".version" }
