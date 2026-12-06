@@ -23,7 +23,7 @@ for workspace = 1, 10 do
 end
 
 -- Applications.
-o.bind("ALT + RETURN", "Ghostty", 'uwsm-app -- ghostty --working-directory="$(omarchy-cmd-terminal-cwd)" -e herdr')
+o.rebind("ALT + RETURN", "Herdr Desktop", { launch = "herdr-app", focus = "^herdr-app$" })
 o.rebind("SUPER + F", "File manager", { omarchy = "files" })
 o.bind("SUPER + B", "Browser", { omarchy = "browser" })
 o.bind("SUPER + SHIFT + B", "Browser (private)", { omarchy = "browser --private" })

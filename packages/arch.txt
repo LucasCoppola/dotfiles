@@ -8,6 +8,7 @@ neovim
 
 # Apps
 ghostty
+herdr-app          # Omarchy package; pulls in herdr-core
 zen-browser-bin
 vial-appimage      # Corne keyboard config
 android-tools      # adb

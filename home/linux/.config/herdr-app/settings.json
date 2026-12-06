@@ -1,0 +1,27 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 1,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1,
+  "font": "GeistMono Nerd Font",
+  "ui_font": "GeistMono Nerd Font",
+  "font_size": 14,
+  "layouts": {
+    "main": {
+      "sidebar_button": "rail",
+      "space_marks": "color"
+    },
+    "vim-navigation": {
+      "sidebar_button": "rail",
+      "space_marks": "color",
+      "pane_gaps": "8",
+      "helpers": "show"
+    }
+  }
+}

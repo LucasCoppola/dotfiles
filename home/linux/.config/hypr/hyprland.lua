@@ -34,7 +34,7 @@ require("default.hypr.toggles")
 
 -- Personal window placement from the pre-Quattro config. These use Omarchy's
 -- current window-rule helper and load after the packaged defaults.
-o.window("^com[.]mitchellh[.]ghostty$", { workspace = "1" })
+o.window("^herdr-app$", { workspace = "1" })
 o.window("^zen$", { workspace = "2" })
 
 -- Keep personal windows fully opaque rather than the subtle Quattro default.

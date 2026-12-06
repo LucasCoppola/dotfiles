@@ -1,0 +1,16 @@
+# The app writes session state and bundled assets beside personal config.
+*
+!/.gitignore
+!/keys.json
+!/settings.json
+!/layouts/
+!/layouts/vim-navigation.json
+!/themes/
+!/themes/material-ocean-mauve.json
+!/mods/
+!/mods/sheet-side-readable/
+!/mods/sheet-tabs-active-marker/
+!/mods/vim-pane-navigation/
+!/mods/*/*.js
+!/mods/*/mod.json
+!/mods/*/*.svg

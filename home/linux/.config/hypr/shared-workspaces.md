@@ -2,7 +2,7 @@
 
 This machine uses external-only displays when docked and the laptop panel when
 undocked (`dock-displays.lua`, see `dock-displays.md`). It should have one shared
-desktop: terminal on workspace 1 and browser on 2, with Alt+Q/W/E/R/T
+desktop: Herdr Desktop on workspace 1 and browser on 2, with Alt+Q/W/E/R/T
 and the existing dot widget pointing at those same workspaces on either display.
 
 Omarchy 4.5 instead assigns each physical monitor a block of ten workspace IDs.
