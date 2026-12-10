@@ -11,6 +11,7 @@
 !/mods/sheet-side-readable/
 !/mods/sheet-tabs-active-marker/
 !/mods/vim-pane-navigation/
+!/mods/copy-toast/
 !/mods/*/*.js
 !/mods/*/mod.json
 !/mods/*/*.svg
