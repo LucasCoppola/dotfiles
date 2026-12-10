@@ -13,7 +13,8 @@ component_packages_install() {
         fi
         while IFS= read -r name; do missing+=("$name"); done <<< "$missing_names"
         print_info "installing: ${missing[*]}"
-        run_or_print yay -S --needed --noconfirm "${missing[@]}"
+        run_or_print yay -S --needed --noconfirm "${missing[@]}" && return 0
+        package_arch_install_each "${missing[@]}"
         return
     fi
 
@@ -22,6 +23,30 @@ component_packages_install() {
     else
         return 1
     fi
+}
+
+# One bad name (renamed, dropped from the AUR, a build that fails) makes yay
+# install nothing. Retry one by one so the rest still installs, and name the
+# ones that failed.
+package_arch_install_each() {
+    local name failed=""
+    [ $# -gt 1 ] || { print_fail "could not install: $*"; return 1; }
+    print_warn "installing them together failed; trying one by one"
+    for name in "$@"; do
+        yay -S --needed --noconfirm "$name" || failed="$failed $name"
+    done
+    if [ "$failed" = "$(printf ' %s' "$@")" ]; then
+        # Nothing installed at all: more likely the machine than the names.
+        print_fail "could not install any of them; see yay's output above (pacman database locked? offline?)"
+        add_todo "fix what stopped yay (see its output), then run \`dot update\`"
+        return 1
+    fi
+    if [ -n "$failed" ]; then
+        print_fail "could not install:$failed"
+        add_todo "check why these packages don't install (renamed or removed from the AUR?), then fix packages/arch.txt:$failed"
+        return 1
+    fi
+    print_ok "every package in arch.txt is installed"
 }
 
 component_packages_update() {

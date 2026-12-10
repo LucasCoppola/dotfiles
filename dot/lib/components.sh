@@ -5,6 +5,8 @@
 #   component_<name>_update    dot update
 #   component_<name>_check     dot doctor  (return 1 for a real problem)
 # A missing function means the component has nothing to do in that phase.
+# Install and update return 1 for a failure; a required component can return 2
+# for a partial one (reported, but the components after it still run).
 # shellcheck shell=bash
 
 DOT_COMPONENTS="package_manager repo links packages mise zsh github agents nvim macos_defaults"
@@ -35,16 +37,18 @@ component_validate_only() {
 
 # Run one phase (install, update, check) across all selected components.
 component_run_phase() {
-    local phase="$1" name fn failed="" status=0
+    local phase="$1" name fn rc failed="" status=0
     for name in $DOT_COMPONENTS; do
         component_is_selected "$name" || continue
         fn="component_${name}_${phase}"
         declare -F "$fn" >/dev/null || continue
         print_header "$name"
-        if ! "$fn"; then
+        "$fn"
+        rc=$?
+        if [ "$rc" != 0 ]; then
             failed="$failed $name"
             status=1
-            if [ "$phase" != check ] && component_is_required "$name"; then
+            if [ "$phase" != check ] && [ "$rc" = 1 ] && component_is_required "$name"; then
                 print_fail "$name is required; stopping"
                 break
             fi

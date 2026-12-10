@@ -20,17 +20,21 @@ three functions: `component_<name>_install`, `_update` and `_check`.
 | Component | Does |
 | --- | --- |
 | `package_manager` | Homebrew on macOS (installs it); checks for yay on Omarchy |
-| `repo` | Pulls on update, keeping uncommitted changes; skips when they overlap with incoming ones |
-| `links` | Links `home/` into `~`, and `home/linux/` or `home/macos/` on that OS |
-| `packages` | Installs what is missing from `packages/`; reports what is untracked. Never uninstalls |
+| `repo` | Pulls on update, keeping uncommitted changes; skips when they overlap with incoming ones, or while a rebase or merge of yours is unfinished |
+| `links` | Links `home/` into `~`, and `home/linux/` or `home/macos/` on that OS; recovers from moved and removed folders |
+| `packages` | Installs what is missing from `packages/` (one by one if together fails, so one bad name doesn't block the rest); reports what is untracked. Never uninstalls |
 | `mise` | Installs missing mise tools; doctor checks mise health and finds competing commands on PATH |
-| `zsh` | oh-my-zsh, its two extra plugins, zsh as login shell |
+| `zsh` | oh-my-zsh, its two extra plugins, zsh as login shell. dot owns the plugin clones: one that can't update is reset to upstream, and a folder that isn't a clone is replaced |
 | `github` | SSH key, uploads it with `gh`, switches this repo's remote to SSH |
 | `agents` | Pi extensions and skills (skill updates are left uncommitted for review) |
 | `nvim` | Syncs lazy.nvim plugins on update |
 | `macos_defaults` | Writes `home/macos/.config/macos-defaults/<domain>.conf` with `defaults write`, only what differs; doctor reports drift. macOS only |
 
-A failure in `package_manager` or `links` stops the run; the rest warn and continue.
+dot recovers from whatever it can fix without losing data, instead of stopping
+and leaving it to you. A failure in `package_manager` stops the run, and so does
+`links` when it can't start (`~/.config` or another container isn't a real
+directory). When `links` only has to skip some paths, it says which, puts them on
+the checklist, and the rest of the run continues. Other components warn and continue.
 
 On Omarchy, the mise component runs from `$HOME` so host setup doesn't pick up
 an unrelated project's tool requests. Doctor still inspects the caller's PATH:
@@ -82,14 +86,37 @@ state) land in the repo. Containers that many apps write into (`.config`,
 their entries are linked one by one. Links are made before anything is installed,
 so installers find a linked directory rather than creating a real one.
 
+dot never deletes anything that isn't in git, in the repo or in the OS defaults.
+Anything else it has to replace is moved to `~/.local/state/dot/leftovers/<time>/`
+(`home/…` for what came from `~`, `repo/…` for what came from the repo), and the
+checklist asks you to review it. `init` and `update` behave the same; `doctor`
+only reports.
+
 When something is already at a link's place:
 
-| Found | `init` | `update` |
-| --- | --- | --- |
-| A file, or a wrong/old symlink | Replaced (the repo version is in git) | Replaced |
-| A directory of links into the repo | Folded into one link | Folded |
-| A directory identical to the OS default (Omarchy config, `/etc/skel`) | Replaced | Reported |
-| A directory with anything else | Asks; left in place without a terminal | Reported |
+| Found | Done |
+| --- | --- |
+| A symlink that is wrong, broken or absolute (old layout) | Replaced |
+| A file or directory with nothing that isn't in the repo | Replaced |
+| A directory of links into the repo | Folded into one link |
+| The OS default (Omarchy config, `/etc/skel`), unchanged | Replaced |
+| Anything else | Set aside, then linked |
+
+After a pull:
+
+- **A folder moved between packages** (say `home/linux/` to `home/`). The pull
+  moves the tracked files but leaves the untracked app state written through
+  the old link, so both packages provide the same path. If git tracks exactly one
+  copy and git deleted files from the other (the mark a move leaves), the
+  leftover is merged into it: missing files move in, identical ones are
+  dropped, and ones that differ are set aside, so the tracked copy wins.
+  Anything else, such as a new copy you haven't committed yet, is not touched:
+  that path is skipped and put on the checklist.
+- **A folder removed from git** that still has files the app wrote: git once
+  tracked it and tracks nothing there now. It is set aside rather than linked
+  again. A new folder you haven't committed yet was never tracked, so it is linked.
+- **A link into the repo whose source is gone** (in `~` or a container), such
+  as one from an older repo layout, is removed.
 
 ## Tests
 

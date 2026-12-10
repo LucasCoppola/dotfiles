@@ -83,3 +83,20 @@ upstream() {
     [ ! -d "$DOT_REPO/.git/rebase-merge" ] && [ ! -d "$DOT_REPO/.git/rebase-apply" ]
     [ -z "$(git -C "$DOT_REPO" stash list)" ]
 }
+
+@test "does not pull, or abort it, while a rebase of yours is in progress" {
+    upstream home/a "a2"
+    git -C "$DOT_REPO" checkout -q -b side
+    echo side >"$DOT_REPO/home/b"
+    git -C "$DOT_REPO" commit -qam side
+    git -C "$DOT_REPO" checkout -q main
+    echo main >"$DOT_REPO/home/b"
+    git -C "$DOT_REPO" commit -qam main
+    git -C "$DOT_REPO" checkout -q side
+    run git -C "$DOT_REPO" rebase main
+    [ "$status" -ne 0 ]
+    run dot update --only repo
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"a rebase is in progress"* ]]
+    [ -d "$(git -C "$DOT_REPO" rev-parse --absolute-git-dir)/rebase-merge" ]
+}

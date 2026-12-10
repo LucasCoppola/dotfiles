@@ -80,3 +80,26 @@ teardown() { dot_test_teardown; }
     [[ "$output" == *"could not list explicitly installed packages"* ]]
     [[ "$output" != *"every listed package is installed"* ]]
 }
+
+@test "when installing together fails, the rest still installs one by one" {
+    printf 'zsh\nghostty\nbogus\nfzf\n' >"$DOT_REPO/packages/arch.txt"
+    # Fake yay: fails when asked for bogus, logs every package it installs.
+    cat >"$TEST_ROOT/bin/yay" <<'FAKE'
+#!/bin/sh
+for arg; do [ "$arg" = bogus ] && exit 1; done
+for arg; do case "$arg" in -*) ;; *) echo "$arg" >>"$TEST_ROOT/installed" ;; esac; done
+FAKE
+    run dot init --only packages
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"could not install: bogus"* ]]
+    [ "$(LC_ALL=C sort "$TEST_ROOT/installed" | tr '\n' ' ')" = "fzf ghostty " ]
+}
+
+@test "when nothing installs at all, the machine is blamed, not the names" {
+    printf 'zsh\nghostty\nfzf\n' >"$DOT_REPO/packages/arch.txt"
+    printf '#!/bin/sh\nexit 1\n' >"$TEST_ROOT/bin/yay"
+    run dot init --only packages
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"could not install any of them"* ]]
+    [[ "$output" != *"renamed"* ]]
+}

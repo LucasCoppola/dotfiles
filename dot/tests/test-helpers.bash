@@ -6,6 +6,7 @@ DOT_SOURCE_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 dot_test_setup() {
     TEST_ROOT="$(cd -P "$(mktemp -d)" && pwd -P)"
     export HOME="$TEST_ROOT/home"
+    unset XDG_STATE_HOME
     export DOT_REPO="$TEST_ROOT/repo"
     export DOT_OS=linux
     export DOT_DEFAULT_CONFIG_DIRS="$TEST_ROOT/defaults:.config"
