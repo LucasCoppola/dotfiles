@@ -372,7 +372,6 @@
     }
   ],
   "background": "chrome",
-  "font": "Herdr Geist Mono",
   "font_size": 16,
   "font_weight": 400,
   "terminal_padding": [6, 10],
@@ -392,9 +391,6 @@
       "align": "start"
     }
   ],
-  "traffic_lights": [
-    12,
-    16
-  ],
+  "traffic_lights": [-200, -200],
   "preview": "mods/sheet-tabs/preview.svg"
 }
