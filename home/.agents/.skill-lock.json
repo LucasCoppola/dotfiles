@@ -99,15 +99,15 @@
       "updatedAt": "2026-11-30T18:09:03.428Z"
     },
     "code-review": {
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.968Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "a8ef561571acbb611de8ff19ba6da75b197c63a8",
+      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
       "skillPath": "skills/engineering/code-review/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-16T15:48:25.599Z"
+      "updatedAt": "2026-12-09T12:12:36.900Z"
     },
     "codebase-design": {
       "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
@@ -132,15 +132,15 @@
       "updatedAt": "2026-11-16T15:48:25.608Z"
     },
     "domain-modeling": {
-      "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.973Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
+      "skillFolderHash": "6e2e1a485c9806f700102f7da1a5b0fa8a851dda",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-30T17:56:39.621Z"
+      "updatedAt": "2026-12-09T12:12:36.947Z"
     },
     "emil-design-eng": {
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
@@ -204,48 +204,48 @@
       "updatedAt": "2026-11-16T15:48:25.609Z"
     },
     "grilling": {
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.982Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
       "skillPath": "skills/productivity/grilling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-16T15:48:25.610Z"
+      "updatedAt": "2026-12-09T12:12:36.991Z"
     },
     "handoff": {
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.983Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "ce24892bd2d4b9e7fd5ac9b95c03175e18bef388",
+      "skillFolderHash": "44fecd2acde867438e5373f50921487af6313a83",
       "skillPath": "skills/productivity/handoff/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-16T15:48:25.611Z"
+      "updatedAt": "2026-12-09T12:12:37.035Z"
     },
     "impeccable": {
-      "commit": "9aa25c2e400c39d5644d4d17d9323de450141de1",
+      "commit": "446a8aa66ce04ca9cfc5290c8b6352507cb57942",
       "installedAt": "2026-11-16T15:51:54.810Z",
       "ref": "main",
-      "skillFolderHash": "5cf5beef09a50cc31f19a7d3fc18fb0b57804ffa",
+      "skillFolderHash": "958be6364b254a37133141e3ea46f2e422a18aef",
       "skillPath": ".pi/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
-      "updatedAt": "2026-12-02T00:44:04.017Z"
+      "updatedAt": "2026-12-09T12:12:37.677Z"
     },
     "implement": {
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.984Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "40ddffb52da65368e3377acaa3fbc7b5683dc304",
+      "skillFolderHash": "32be9fae74e687e927c5ed2c7ebe72e8ba40180b",
       "skillPath": "skills/engineering/implement/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-02T00:44:03.578Z"
+      "updatedAt": "2026-12-09T12:12:37.077Z"
     },
     "improve-animations": {
       "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
@@ -258,15 +258,15 @@
       "updatedAt": "2026-11-30T18:09:03.431Z"
     },
     "improve-codebase-architecture": {
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.985Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "587147dd230da299cc5e84971cb0a33f6676f8a6",
+      "skillFolderHash": "008e786d49ce1d7deac4d74ca3c39e95741d44a9",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-16T15:48:25.609Z"
+      "updatedAt": "2026-12-09T12:12:37.120Z"
     },
     "learn-taste": {
       "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
@@ -320,15 +320,15 @@
       "updatedAt": "2026-11-30T18:09:03.438Z"
     },
     "setup-matt-pocock-skills": {
-      "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
       "installedAt": "2026-09-02T15:03:02.987Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "edea9f8e67fbcf585ec0f84af6bc9b9f2eadd83f",
+      "skillFolderHash": "7379433cdc4d65a022cf6747153be29e38a54fbf",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-30T17:56:39.784Z"
+      "updatedAt": "2026-12-09T12:12:37.176Z"
     },
     "tdd": {
       "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
