@@ -14,10 +14,6 @@ home/.agents/skills/plannotator*/
 home/.agents/skills/synced/
 home/.agents/skills/.trash/
 
-# Herdr auto-title runtime state and machine-local overrides
-home/.config/herdr-auto-title/instances/
-home/.config/herdr-auto-title/manual-names.json
-
 # Omarchy backups and transient selector locks
 home/linux/.config/omarchy/shell.json.bak.*
 home/linux/.config/omarchy/defaults/*.lock
