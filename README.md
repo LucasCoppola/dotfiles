@@ -16,7 +16,7 @@ left for you (logins). Run it again any time; it only does what is missing.
 
 | | |
 | --- | --- |
-| Update | `dot update` (dotfiles, skills, plugins). Linux system packages: `omarchy update` |
+| Update | `dot update` (dotfiles, plugins; skills stay at the committed versions). Newer skills: `dot update --skills`. Linux system packages: `omarchy update` |
 | Check | `dot doctor`: links, missing or untracked packages, duplicates, logins |
 | Install a tool | `mise use -g <tool>` first; otherwise add it to `packages/` |
 

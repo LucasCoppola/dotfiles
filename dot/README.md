@@ -6,6 +6,7 @@ compatible, so it runs on a fresh Mac, and needs nothing but git.
 ```sh
 dot init               # set up this machine (safe to run again)
 dot update             # pull, relink, install what is missing, update extras
+dot update --skills    # same, and fetch newer skills from upstream
 dot doctor             # check everything; exits 1 when something needs attention
 dot init --dry-run     # print what would change
 dot doctor --only mise # limit any command to some components
@@ -26,7 +27,7 @@ three functions: `component_<name>_install`, `_update` and `_check`.
 | `mise` | Installs missing mise tools; doctor checks mise health and finds competing commands on PATH |
 | `zsh` | oh-my-zsh, its two extra plugins, zsh as login shell. dot owns the plugin clones: one that can't update is reset to upstream, and a folder that isn't a clone is replaced |
 | `github` | SSH key, uploads it with `gh`, switches this repo's remote to SSH |
-| `agents` | Pi extensions and skills (skill updates are left uncommitted for review) |
+| `agents` | Pi extensions; skills only with `--skills` (left uncommitted for review) |
 | `nvim` | Syncs lazy.nvim plugins on update |
 | `macos_defaults` | Writes `home/macos/.config/macos-defaults/<domain>.conf` with `defaults write`, only what differs; doctor reports drift. macOS only |
 
@@ -55,6 +56,9 @@ shim ahead of another provider separately. It does not run the commands it check
   with `omarchy update` (Omarchy blocks partial upgrades); on macOS, `dot update`
   upgrades the Brewfile. mise tools update themselves daily, skipping releases
   younger than 3 days.
+- **Skills** are committed, so a plain `dot update` keeps the versions the repo
+  pins and both machines match after a pull. To upgrade, run `dot update --skills`
+  on one machine, review `git diff -- home/.agents`, commit, and pull on the other.
 - **Pulling** keeps your uncommitted changes (`git pull --rebase --autostash`),
   unless the incoming commits touch a file you changed. Then it doesn't pull,
   and names the files, so git never writes conflict markers into a live config.

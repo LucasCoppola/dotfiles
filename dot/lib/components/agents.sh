@@ -1,6 +1,10 @@
 # Agent extras that update outside mise: Pi extensions and skills.
-# Skill updates change files in the repo; review them with git before committing.
+# Skills are committed, so a plain update keeps the versions the repo pins and
+# both machines stay on the same ones. `dot update --skills` fetches newer
+# versions; they change files in the repo, to review with git before committing.
 # shellcheck shell=bash
+
+DOT_UPDATE_SKILLS=0
 
 component_agents_install() {
     if command_exists pi; then
@@ -31,7 +35,12 @@ component_agents_update() {
     if command_exists pi; then
         run_or_print pi update --extensions || { print_warn "pi update --extensions failed"; status=1; }
     fi
-    if command_exists npx; then
+    if [ "$DOT_UPDATE_SKILLS" != 1 ]; then
+        print_info "skills stay at the committed versions; fetch newer ones with: dot update --skills"
+    elif ! command_exists npx; then
+        print_warn "npx not found; skills not updated"
+        status=1
+    else
         run_or_print env DO_NOT_TRACK=1 npx --yes skills@latest update -g || { print_warn "skills update failed"; status=1; }
         if [ "$DOT_DRY_RUN" = 0 ] && [ -n "$(git -C "$DOT_REPO" status --porcelain -- home/.agents)" ]; then
             print_info "skills changed; review with: git -C $(display_path "$DOT_REPO") diff -- home/.agents"
