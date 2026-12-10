@@ -1,7 +1,7 @@
 import { View, div } from "gpui-kit";
 import { checking, exec, notify, window } from "herdr";
 
-// Blocks until the Wayland clipboard changes, then prints the new text's
+// Linux: blocks until the Wayland clipboard changes, then prints the new text's
 // character count. `wl-paste --watch` fires once for the current clipboard
 // on start, so the first line is skipped. `timeout` bounds each wait so the
 // watcher never outlives the app by long; the loop below starts a new one.
@@ -14,6 +14,27 @@ kill "$watcher" 2>/dev/null
 printf '%s\\n' "$chars"
 `;
 
+// macOS has no clipboard watch: poll the pasteboard's change count every 250 ms
+// for up to 120 s, then print the new text's length (0 on timeout or non-text).
+const WAIT_FOR_PASTEBOARD_CHANGE = `function run() {
+  ObjC.import("AppKit");
+  const pb = $.NSPasteboard.generalPasteboard;
+  const start = pb.changeCount;
+  for (let i = 0; i < 480; i++) {
+    delay(0.25);
+    if (pb.changeCount !== start) {
+      const text = pb.stringForType($.NSPasteboardTypeString);
+      return text.isNil() ? 0 : text.js.length;
+    }
+  }
+  return 0;
+}`;
+
+const waitForClipboardChange = () =>
+  window()?.platform === "macos"
+    ? exec("osascript", ["-l", "JavaScript", "-e", WAIT_FOR_PASTEBOARD_CHANGE], { timeout: 130_000 })
+    : exec("bash", ["-c", WAIT_FOR_CLIPBOARD_CHANGE], { timeout: 130_000 });
+
 /** Invisible listener: toasts "Copied" when the clipboard changes while the
  *  Herdr window is focused (copy on select, Ctrl+Shift+C, OSC 52 from programs). */
 export default class CopyToast extends View {
@@ -23,13 +44,13 @@ export default class CopyToast extends View {
       for (;;) {
         let result;
         try {
-          result = await exec("bash", ["-c", WAIT_FOR_CLIPBOARD_CHANGE], { timeout: 130_000 });
+          result = await waitForClipboardChange();
         } catch {
           await cx.sleep(1000);
           continue;
         }
         if (result.code !== 0) {
-          // 3 = the 120 s wait ended quietly; anything else means wl-paste failed.
+          // 3 = the 120 s wait ended quietly; anything else means the watcher failed.
           if (result.code !== 3) await cx.sleep(5000);
           continue;
         }
