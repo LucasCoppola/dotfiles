@@ -384,6 +384,12 @@
       "content": { "mod": "vim-pane-navigation" },
       "edge": "left",
       "align": "start"
+    },
+    {
+      "id": "copy-toast",
+      "content": { "mod": "copy-toast" },
+      "edge": "left",
+      "align": "start"
     }
   ],
   "traffic_lights": [
