@@ -14,8 +14,6 @@ local function navigate_window(direction, herdr_direction, tmux_command)
 	if vim.env.HERDR_PANE_ID and vim.env.HERDR_PANE_ID ~= "" then
 		local herdr = vim.env.HERDR_BIN_PATH or "herdr"
 		vim.fn.system({ herdr, "pane", "focus", "--direction", herdr_direction, "--current" })
-	elseif vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
-		vim.fn.system({ "rex", "focus", herdr_direction })
 	elseif vim.env.HC_TERMINAL_ID and vim.fn.executable("herdr-app") == 1 then
 		-- The Desktop mod checks that this core terminal still has focus.
 		local edge_command = "vim-pane-navigation.edge." .. herdr_direction .. "." .. vim.env.HC_TERMINAL_ID
