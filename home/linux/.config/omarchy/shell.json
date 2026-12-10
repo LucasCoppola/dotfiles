@@ -23,6 +23,9 @@
       ],
       "centerEnd": [
         {
+          "id": "omarchy.weather"
+        },
+        {
           "cities": [
             {
               "name": "Buenos Aires",

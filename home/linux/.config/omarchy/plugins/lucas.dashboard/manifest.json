@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "Lucas",
   "license": "MIT",
-  "description": "Personal weather, system, and Codex overview opened from the Arch bar icon.",
+  "description": "CPU and memory overview opened from the Arch bar icon.",
   "kinds": ["bar-widget"],
   "activation": "on-demand",
   "entryPoints": {
@@ -13,7 +13,7 @@
   },
   "barWidget": {
     "displayName": "Dashboard",
-    "description": "Personal weather, system, and Codex overview.",
+    "description": "CPU and memory overview.",
     "category": "System",
     "aliases": ["overview", "status"],
     "allowMultiple": false,

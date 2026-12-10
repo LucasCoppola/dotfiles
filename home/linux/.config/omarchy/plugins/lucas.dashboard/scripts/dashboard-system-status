@@ -40,8 +40,7 @@ while read -r key value _; do
 done < /proc/meminfo
 mem_used=$((mem_total - mem_available))
 mem_percent=$(((100 * mem_used + mem_total / 2) / mem_total))
-mem_used_gib=$(awk -v kib="$mem_used" 'BEGIN { printf "%.1f", kib / 1048576 }')
-mem_total_gib=$(awk -v kib="$mem_total" 'BEGIN { printf "%.1f", kib / 1048576 }')
+memory_available_gib=$(awk -v kib="$mem_available" 'BEGIN { printf "%.1f", kib / 1048576 }')
 load=$(cut -d' ' -f1 /proc/loadavg)
 
 jq -cn \
@@ -49,8 +48,6 @@ jq -cn \
   --argjson memoryPercent "$mem_percent" \
   --arg cpuTemperature "$cpu_temp" \
   --arg load "$load" \
-  --arg memoryUsedGiB "$mem_used_gib" \
-  --arg memoryTotalGiB "$mem_total_gib" \
+  --arg memoryAvailableGiB "$memory_available_gib" \
   '{cpuPercent: $cpuPercent, cpuTemperature: $cpuTemperature, load: $load,
-    memoryPercent: $memoryPercent, memoryUsedGiB: $memoryUsedGiB,
-    memoryTotalGiB: $memoryTotalGiB}'
+    memoryPercent: $memoryPercent, memoryAvailableGiB: $memoryAvailableGiB}'
